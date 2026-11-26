@@ -1,5 +1,8 @@
 import java.io.IOException;
+import java.net.DatagramPacket;
 import java.net.DatagramSocket;
+import java.net.InetAddress;
+import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 public class cliente {
@@ -15,7 +18,6 @@ public class cliente {
         System.out.print("introduce varias palabras separadas por espacios: ");
         String palabras = teclado.nextLine().trim();
 
-        // comprobamos que la entrada no este vacia
         if (palabras.isEmpty()) {
             System.out.println("debes introducir alguna palabra");
             teclado.close();
@@ -24,10 +26,19 @@ public class cliente {
 
         try (DatagramSocket socket = new DatagramSocket()) {
 
-            System.out.println("cliente UDP iniciado");
-            System.out.println("direccion del servidor: " + HOST);
-            System.out.println("puerto del servidor: " + PUERTO);
-            System.out.println("palabras introducidas: " + palabras);
+            // obtenemos la direccion del servidor
+            InetAddress servidor = InetAddress.getByName(HOST);
+
+            // convertimos las palabras a bytes
+            byte[] datos = palabras.getBytes(StandardCharsets.UTF_8);
+
+            // creamos y enviamos el datagrama
+            DatagramPacket envio = new DatagramPacket(
+                    datos, datos.length, servidor, PUERTO);
+
+            socket.send(envio);
+
+            System.out.println("palabras enviadas: " + palabras);
 
         } catch (IOException e) {
             System.out.println("error en el cliente: " + e.getMessage());

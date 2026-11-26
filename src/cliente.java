@@ -26,13 +26,11 @@ public class cliente {
 
         try (DatagramSocket socket = new DatagramSocket()) {
 
-            // obtenemos la direccion del servidor
             InetAddress servidor = InetAddress.getByName(HOST);
 
             // convertimos las palabras a bytes
             byte[] datos = palabras.getBytes(StandardCharsets.UTF_8);
 
-            // creamos y enviamos el datagrama
             DatagramPacket envio = new DatagramPacket(
                     datos, datos.length, servidor, PUERTO);
 

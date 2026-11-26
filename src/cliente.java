@@ -9,6 +9,7 @@ public class cliente {
 
     private static final String HOST = "localhost";
     private static final int PUERTO = 6666;
+    private static final int TAM_BUFFER = 1024;
 
     public static void main(String[] args) {
 
@@ -36,6 +37,21 @@ public class cliente {
             socket.send(envio);
 
             System.out.println("palabras enviadas: " + palabras);
+
+            // preparamos el datagrama para recibir la respuesta
+            byte[] buffer = new byte[TAM_BUFFER];
+
+            DatagramPacket recibido = new DatagramPacket(
+                    buffer, buffer.length);
+
+            socket.receive(recibido);
+
+            // convertimos la respuesta a texto
+            String respuesta = new String(
+                    recibido.getData(), 0,
+                    recibido.getLength(), StandardCharsets.UTF_8);
+
+            System.out.println("respuesta del servidor: " + respuesta);
 
         } catch (IOException e) {
             System.out.println("error en el cliente: " + e.getMessage());

@@ -31,13 +31,12 @@ public class servidor {
 
                 String resultado = buscarPalabraMasLarga(mensaje);
 
-                // preparamos la respuesta del servidor
                 String respuesta = "palabra mas larga: " + resultado
                         + " | longitud: " + resultado.length();
 
                 byte[] datos = respuesta.getBytes(StandardCharsets.UTF_8);
 
-                // enviamos la respuesta a la direccion y puerto del cliente
+                // respondemos al remitente
                 DatagramPacket envio = new DatagramPacket(
                         datos, datos.length,
                         recibido.getAddress(), recibido.getPort());

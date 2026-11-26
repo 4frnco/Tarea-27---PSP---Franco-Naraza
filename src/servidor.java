@@ -29,11 +29,22 @@ public class servidor {
 
                 System.out.println("palabras recibidas: " + mensaje);
 
-                // buscamos la palabra mas larga
                 String resultado = buscarPalabraMasLarga(mensaje);
 
-                System.out.println("palabra mas larga: " + resultado);
-                System.out.println("longitud: " + resultado.length());
+                // preparamos la respuesta del servidor
+                String respuesta = "palabra mas larga: " + resultado
+                        + " | longitud: " + resultado.length();
+
+                byte[] datos = respuesta.getBytes(StandardCharsets.UTF_8);
+
+                // enviamos la respuesta a la direccion y puerto del cliente
+                DatagramPacket envio = new DatagramPacket(
+                        datos, datos.length,
+                        recibido.getAddress(), recibido.getPort());
+
+                socket.send(envio);
+
+                System.out.println("respuesta enviada: " + respuesta);
             }
 
         } catch (IOException e) {
@@ -43,12 +54,10 @@ public class servidor {
 
     private static String buscarPalabraMasLarga(String mensaje) {
 
-        // separamos las palabras por espacios
         String[] palabras = mensaje.trim().split("\\s+");
 
         String masLarga = "";
 
-        // comparamos la longitud de cada palabra
         for (String palabra : palabras) {
 
             if (palabra.length() > masLarga.length()) {

@@ -28,7 +28,6 @@ public class cliente {
 
             InetAddress servidor = InetAddress.getByName(HOST);
 
-            // convertimos las palabras a bytes
             byte[] datos = palabras.getBytes(StandardCharsets.UTF_8);
 
             DatagramPacket envio = new DatagramPacket(
